@@ -1,0 +1,15 @@
+Step,Rows_Remaining,Rows_Removed,Reason,PLFS_Year
+1. Raw rows read,415549,,140 raw columns,2024
+2. Exact duplicate full records removed,415549,0.0,identical across every raw column,2024
+3. Keep only needed columns,415549,0.0,13 raw columns kept,2024
+4. Drop rows missing key fields,415549,0.0,sector/state/sex/age/principal status/multiplier,2024
+5. Keep age >= 15,318344,97205.0,matches the official 15+ indicator definition and Kaggle files,2024
+6. Drop invalid sex/sector codes,318344,0.0,valid sex 1-3 and sector 1-2,2024
+7. Final cleaned rows,318344,0.0,ready for master,2024
+1. Raw rows read,1148634,,153 raw columns,2025
+2. Exact duplicate full records removed,1148634,0.0,identical across every raw column,2025
+3. Keep only needed columns,1148634,0.0,13 raw columns kept,2025
+4. Drop rows missing key fields,1148634,0.0,sector/state/sex/age/principal status/multiplier,2025
+5. Keep age >= 15,891266,257368.0,matches the official 15+ indicator definition and Kaggle files,2025
+6. Drop invalid sex/sector codes,891266,0.0,valid sex 1-3 and sector 1-2,2025
+7. Final cleaned rows,891266,0.0,ready for master,2025
