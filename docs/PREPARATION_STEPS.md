@@ -443,3 +443,64 @@ the brief.
 
 6. **If household characteristics are needed later**, obtain the `chhv1_2024` and `chhv1_2025`
    files and merge them on the household identifiers. They are not part of this preparation.
+
+---
+
+## 9. Combining with the Kaggle datasets
+
+This step was added after the preparation work. It appends the 2024 and 2025 rows underneath the
+Kaggle reference series (2017-18 to 2023-24) and writes the results to `data/combined/`. Nothing in
+`data/raw/`, `data/reference/` or `data/processed/` was changed.
+
+**Files written (same names as the reference files):**
+
+| File | Old rows | New rows | Total rows |
+|---|---|---|---|
+| `PLFS_Age_Group_Indicators.csv` | 35 | 10 | 45 |
+| `PLFS_Education_Indicators.csv` | 49 | 14 | 63 |
+| `PLFS_Gender_Indicators.csv` | 21 | 6 | 27 |
+| `PLFS_Rural_Urban_Indicators.csv` | 14 | 4 | 18 |
+| `PLFS_State_Gender_Gap.csv` | 252 | 72 | 324 |
+| `PLFS_State_Rural_Urban_Gap.csv` | 252 | 72 | 324 |
+| `PLFS_State_Year_Indicators.csv` | 252 | 72 | 324 |
+| `Unemployment_Master_Dataset.csv` | 252 | 72 | 324 |
+| `PLFS_Year_Reference.csv` (new lookup) | 0 | 9 | 9 |
+
+There is no `PLFS_National_Indicators.csv` in `data/reference/`, so no combined national file was
+made. The national file in `data/processed/` is unchanged.
+
+**What had to be changed in the new data:**
+
+- `PLFS_Year` was stored as a number in the new files; it was converted to text so the new rows read
+  `"2024"` and `"2025"` like the reference labels.
+- Column names, column order and all other data types already matched the reference. No extra
+  columns were added to the seven category files.
+- All category labels already existed in the reference.
+- All new state names already existed in the reference. The reference also has two older split UTs,
+  `Dadra & Nagar Haveli` and `Daman & Diu`, which exist only in the old years. They were kept, not
+  dropped; the new rows use the merged `Dadra & Nagar Haveli and Daman & Diu`.
+
+**Master dataset:** LFPR, WPR, unemployment rate and sample size are copied from the new state-year
+file. `Year_Order` and `Lagged_Unemployment_Rate` are recomputed using the same rule as the old rows.
+The external columns (GSDP, PCNSDP, population, December inflation) are left as NaN because that
+data is not available, so both availability flags are `False` for all new rows. No values were
+invented. The master has no gender-gap or rural–urban-gap columns; those stay in the separate files.
+
+**Coverage corrections (the data contradicts the brief):**
+
+- **2024 is not rural-only.** It has 318,344 persons aged 15+: 179,460 rural and 138,884 urban,
+  across 36 states/UTs. Its national, gender, age and education figures are all-India.
+- **2025 is not a partial extract.** The raw file has 1,148,634 person rows; the cleaned master has
+  891,266 persons aged 15+ (496,186 rural, 395,080 urban), all 12 months and 36 states/UTs. Only the
+  weights are provisional.
+
+**Remaining break:** the old years are July–June, while 2024 and 2025 are January–December, and 2025
+uses the new/revamped PLFS design. Treat the join as a documented series break, not a seamless trend.
+Charts should separate or clearly annotate the 2024/2025 segment.
+
+Validation passed for row counts, unchanged old rows, columns/order, duplicates and new-row nulls.
+The only schema exception is `Population_000` in the master, which becomes `float64` so the new NaN
+rows can be stored; all old values are unchanged. Full validation output is printed in Part F of
+`notebooks/01_data_acquisition_and_preparation.ipynb` and section 9 of
+`notebooks/02_data_preparation_code_only.ipynb`. See `docs/COMBINE_SUMMARY.md` for the detailed
+tables and the first new rows of every file.

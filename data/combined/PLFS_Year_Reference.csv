@@ -1,0 +1,10 @@
+PLFS_Year,Period_Type,Design,Year_Order,Coverage_Note
+2017-18,FY Jul-Jun,old,2017,Kaggle reference series; July-June year; all-India; old PLFS design.
+2018-19,FY Jul-Jun,old,2018,Kaggle reference series; July-June year; all-India; old PLFS design.
+2019-20,FY Jul-Jun,old,2019,Kaggle reference series; July-June year; all-India; old PLFS design.
+2020-21,FY Jul-Jun,old,2020,Kaggle reference series; July-June year; all-India; old PLFS design.
+2021-22,FY Jul-Jun,old,2021,Kaggle reference series; July-June year; all-India; old PLFS design.
+2022-23,FY Jul-Jun,old,2022,Kaggle reference series; July-June year; all-India; old PLFS design.
+2023-24,FY Jul-Jun,old,2023,Kaggle reference series; July-June year; all-India; old PLFS design.
+2024,CY Jan-Dec,old,2024,"Calendar year 2024; old PLFS design; full all-India sample including rural and urban (179,460 rural + 138,884 urban persons aged 15+). Not rural-only. Calendar-year vs July-June break."
+2025,CY Jan-Dec,new,2025,"Calendar year 2025; new/revamped PLFS design; full sample (1,148,634 persons; 891,266 aged 15+), all 12 months and both sectors, not a partial extract; weights are provisional; design break vs earlier years."
