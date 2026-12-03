@@ -2,19 +2,19 @@
 
 ## 1. What was combined
 
-The seven Kaggle category files in `data/reference/` were extended with the new 2024 and 2025 rows
+The eight Kaggle category files in `data/reference/` were extended with the new 2024 and 2025 rows
 from `data/processed/`. The `Unemployment_Master_Dataset.csv` was extended separately because it
 also contains external economic columns. All outputs are in `data/combined/` with the same file
 names as the reference files.
 
-The reference folder does **not** contain `PLFS_National_Indicators.csv`. Following the instruction
-"only if it exists in the reference folder", no combined national file was created. The existing
-national file in `data/processed/` was not modified.
+The reference folder contains `PLFS_National_Indicators.csv`, so the national table is combined too.
+The output keeps the reference rows first and appends the processed 2024 and 2025 rows.
 
 ## 2. Files and row counts
 
 | File | Rows before (reference) | Rows added (2024 + 2025) | Rows after (combined) |
 |---|---|---|---|
+| PLFS_National_Indicators.csv | 7 | 2 | 9 |
 | PLFS_Age_Group_Indicators.csv | 35 | 10 | 45 |
 | PLFS_Education_Indicators.csv | 49 | 14 | 63 |
 | PLFS_Gender_Indicators.csv | 21 | 6 | 27 |
@@ -25,7 +25,7 @@ national file in `data/processed/` was not modified.
 | Unemployment_Master_Dataset.csv | 252 | 72 | 324 |
 | PLFS_Year_Reference.csv | 0 | 9 | 9 |
 
-The state-level files have 252 old rows (36 states/UTs × 7 years) and 72 new rows (36 × 2). The
+The national file has 7 old annual rows and 2 new rows. The state-level files have 252 old rows (36 states/UTs × 7 years) and 72 new rows (36 × 2). The
 age, education, gender and rural–urban files have fewer rows because they are grouped by category,
 not by state.
 
@@ -33,6 +33,7 @@ not by state.
 
 | File | Columns/order | Dtypes | Category labels | State names |
 |---|---|---|---|---|
+| PLFS_National_Indicators.csv | Match after explicit national-schema normalization | Match after `PLFS_Year` int64 -> str | Not applicable | Not a state file |
 | PLFS_Age_Group_Indicators.csv | Match | Match after PLFS_Year int64 -> str | New extra: none; missing: none | Not a state file |
 | PLFS_Education_Indicators.csv | Match | Match after PLFS_Year int64 -> str | New extra: none; missing: none | Not a state file |
 | PLFS_Gender_Indicators.csv | Match | Match after PLFS_Year int64 -> str | New extra: none; missing: none | Not a state file |
@@ -44,10 +45,16 @@ not by state.
 
 ### What was fixed
 
+- **National schema:** the generated national table initially contains `Unemployment_Rate` and
+  `Sample_Size`, but the supplied reference expects `UR`, `Expected_WPR`, and `Difference`. The
+  notebook writes the new national rows as `UR = Unemployment_Rate`, drops `Sample_Size` for this
+  category, calculates `Expected_WPR = LFPR × (1 − UR/100)`, and calculates `Difference = WPR − Expected_WPR`,
+  all rounded to two decimals. This makes the new rows append-compatible without changing the
+  master or the other indicator files.
 - **`PLFS_Year` type:** the new files store it as `int64`; the reference stores text such as
   `2017-18`. The new column was converted to text (`2024`, `2025`). This was the only dtype change
-  needed in the seven category files.
-- **Column names and order:** all seven category files already matched the reference. No extra
+needed in the eight category files.
+- **Column names and order:** all eight category files already matched the reference. No extra
   columns were added.
 - **Category labels:** no new labels were found. The reference age-group order (logical, not
   alphabetical) and education-group order (alphabetical) were preserved.
@@ -140,7 +147,7 @@ state: 2024 uses 2023-24, and 2025 uses 2024.
   (2 rows in the new part of `PLFS_State_Rural_Urban_Gap.csv`). This is expected, not a data error.
 - 2024 has no month column; 2025 has all 12 months. Month-level comparisons across the two years
   are not possible.
-- No combined national file was created because the reference folder has no national file.
+- The combined national file is included and uses the normalized six-column schema from the supplied reference.
 
 ## 6. First 3 new rows of each combined file
 
@@ -307,12 +314,12 @@ appear in both parts.
 
 ## 7. Validation results
 
-- **Row counts:** every combined file equals reference rows + new rows. Pass for all 8 data files.
-- **Old rows unchanged:** all seven category files pass `DataFrame.equals` on the first reference
+- **Row counts:** every combined file equals reference rows + new rows. Pass for all 9 combined data files (8 indicator files plus the unemployment master).
+- **Old rows unchanged:** all eight category files pass `DataFrame.equals` on the first reference
   block. The master old block passes after casting `Population_000` back to `int64`; exact
   `DataFrame.equals` is `False` only because the combined column is `float64` to hold new NaNs.
-- **Columns and order:** pass for all seven category files and the master.
-- **Dtypes:** pass for all seven category files. The master has one unavoidable exception
+- **Columns and order:** pass for all eight category files and the master.
+- **Dtypes:** pass for all eight category files. The master has one unavoidable exception
   (`Population_000`).
 - **Duplicates:** 0 duplicate full rows and 0 duplicate key rows in every combined file. Keys used:
   `PLFS_Year + category` for non-state files and `State + PLFS_Year` for state files and the master.

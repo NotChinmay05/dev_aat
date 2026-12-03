@@ -403,7 +403,7 @@ All outputs are in `data/processed/`.
 | `PLFS_Master_2025.csv` | 891,266 | Cleaned person-level 2025 data (15+), same 26 columns |
 | `PLFS_Master_2024_2025.csv` | 1,209,610 | Both years stacked with identical columns |
 | `PLFS_Cleaning_Log_2024_2025.csv` | 14 | Row counts and reasons for every cleaning step |
-| `PLFS_National_Indicators_2024_2025.csv` | 2 | National LFPR, WPR, UR and sample size by year |
+| `PLFS_National_Indicators_2024_2025.csv` | 2 | National LFPR, WPR, UR, expected WPR and difference by year; exact supplied Kaggle national schema |
 | `PLFS_Gender_Indicators_2024_2025.csv` | 6 | Indicators by year and gender |
 | `PLFS_Rural_Urban_Indicators_2024_2025.csv` | 4 | Indicators by year and residence sector |
 | `PLFS_Age_Group_Indicators_2024_2025.csv` | 10 | Indicators by year and five age groups |
@@ -412,9 +412,8 @@ All outputs are in `data/processed/`.
 | `PLFS_State_Gender_Gap_2024_2025.csv` | 72 | Female UR, male UR and female-minus-male gap by state/year |
 | `PLFS_State_Rural_Urban_Gap_2024_2025.csv` | 72 | Rural UR, urban UR and urban-minus-rural gap by state/year |
 
-The seven category files that have a Kaggle reference file match its column names and order
-exactly. The national table has no Kaggle reference file, so its schema is the one requested in
-the brief.
+All eight category files, including the national table, match their Kaggle reference column names
+and order exactly.
 
 ---
 
@@ -456,6 +455,7 @@ Kaggle reference series (2017-18 to 2023-24) and writes the results to `data/com
 
 | File | Old rows | New rows | Total rows |
 |---|---|---|---|
+| `PLFS_National_Indicators.csv` | 7 | 2 | 9 |
 | `PLFS_Age_Group_Indicators.csv` | 35 | 10 | 45 |
 | `PLFS_Education_Indicators.csv` | 49 | 14 | 63 |
 | `PLFS_Gender_Indicators.csv` | 21 | 6 | 27 |
@@ -466,15 +466,15 @@ Kaggle reference series (2017-18 to 2023-24) and writes the results to `data/com
 | `Unemployment_Master_Dataset.csv` | 252 | 72 | 324 |
 | `PLFS_Year_Reference.csv` (new lookup) | 0 | 9 | 9 |
 
-There is no `PLFS_National_Indicators.csv` in `data/reference/`, so no combined national file was
-made. The national file in `data/processed/` is unchanged.
+The supplied `PLFS_National_Indicators.csv` is included, so the combined national file has 9 rows:
+the 7 Kaggle reference years plus 2024 and 2025.
 
 **What had to be changed in the new data:**
 
 - `PLFS_Year` was stored as a number in the new files; it was converted to text so the new rows read
   `"2024"` and `"2025"` like the reference labels.
 - Column names, column order and all other data types already matched the reference. No extra
-  columns were added to the seven category files.
+  columns were added to the eight category files.
 - All category labels already existed in the reference.
 - All new state names already existed in the reference. The reference also has two older split UTs,
   `Dadra & Nagar Haveli` and `Daman & Diu`, which exist only in the old years. They were kept, not
